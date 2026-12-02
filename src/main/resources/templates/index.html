@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Метрики потока данных: Scala</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f7f8fa; }
+        textarea { width: 100%; height: 360px; font-family: Consolas, monospace; font-size: 14px; }
+        button { padding: 10px 22px; background: #2c3e50; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+        table { border-collapse: collapse; background: #fff; margin: 10px 0 20px; }
+        th, td { border: 1px solid #ccc; padding: 6px 14px; text-align: center; }
+        th { background: #2c3e50; color: #fff; }
+    </style>
+</head>
+<body>
+<h2>Метрики потока данных для программы на Scala</h2>
+
+<form action="/analyze" method="post">
+    <textarea name="source" th:text="${source}"></textarea><br><br>
+    <button type="submit">Рассчитать</button>
+</form>
+
+<div th:if="${result != null}">
+    <h3>Таблица 8 – Спен программы</h3>
+    <table>
+        <tr>
+            <th>Идентификатор</th>
+            <th th:each="s : ${result.spens()}" th:text="${s.name()}"></th>
+            <th>Суммарный спен программы</th>
+        </tr>
+        <tr>
+            <td>Спен</td>
+            <td th:each="s : ${result.spens()}" th:text="${s.spen()}"></td>
+            <td><b th:text="${result.totalSpen()}"></b></td>
+        </tr>
+    </table>
+
+    <h3>Таблица 9 – Метрики Чепина программы</h3>
+    <table>
+        <tr>
+            <th>Группа переменных</th>
+            <th>Полная метрика Чепина</th>
+            <th>Метрика Чепина ввода/вывода</th>
+        </tr>
+        <tr><td>P (вводимые)</td><td th:text="${result.full().pText()}"></td><td th:text="${result.io().pText()}"></td></tr>
+        <tr><td>M (модифицируемые)</td><td th:text="${result.full().mText()}"></td><td th:text="${result.io().mText()}"></td></tr>
+        <tr><td>C (управляющие)</td><td th:text="${result.full().cText()}"></td><td th:text="${result.io().cText()}"></td></tr>
+        <tr><td>T (неиспользуемые)</td><td th:text="${result.full().tText()}"></td><td th:text="${result.io().tText()}"></td></tr>
+        <tr><td>Количество переменных</td><td th:text="${result.full().counts()}"></td><td th:text="${result.io().counts()}"></td></tr>
+        <tr><td>Метрика Чепина</td><td><b th:text="${result.full().formula()}"></b></td><td><b th:text="${result.io().formula()}"></b></td></tr>
+    </table>
+</div>
+</body>
+</html>
