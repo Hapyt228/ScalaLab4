@@ -138,7 +138,7 @@ public class DataFlowAnalyzer {
         boolean controls = v.occ.stream().anyMatch(Occ::control);
         boolean input = v.kind.equals("param") || v.initInput || v.occ.stream().anyMatch(Occ::inputTarget);
         if (v.kind.equals("loop")) return "C";
-        if (reads == 0) return "T";
+        if (reads == 0) return writes > 0 ? "M" : "T";
         if (controls) return "C";
         if (input && writes == 0) return "P";
         return "M";
